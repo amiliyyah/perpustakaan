@@ -1,4 +1,5 @@
 <form method="POST"
+      enctype="multipart/form-data"
       action="{{ isset($book) ? route('books.update', $book) : route('books.store') }}">
     @csrf
     @if (isset($book)) @method('PUT') @endif
@@ -39,6 +40,18 @@
     <label class="block text-sm mb-1">Stok</label>
     <input type="number" name="stock" min="0" value="{{ old('stock', $book->stock ?? 0) }}"
            class="w-full border rounded p-2 mb-4">
+
+    {{-- UBAH: input upload cover --}}
+    <label class="block text-sm mb-1">Cover Buku</label>
+    @if (isset($book) && $book->cover_url)
+        <img src="{{ $book->cover_url }}" alt="Cover {{ $book->title }}"
+             class="w-32 h-44 object-cover rounded border mb-2">
+    @endif
+    <input type="file" name="cover" accept="image/png,image/jpeg,image/webp"
+           class="w-full border rounded p-2 mb-1">
+    <p class="text-xs text-gray-500 mb-4">Format JPG/PNG/WEBP, maksimal 2 MB.
+        @if (isset($book)) Kosongkan jika tidak ingin mengganti cover. @endif
+    </p>
 
     <button class="bg-blue-600 text-white px-4 py-2 rounded">Simpan</button>
     <a href="{{ route('books.index') }}" class="ml-2 text-gray-600">Batal</a>

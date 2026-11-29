@@ -25,6 +25,8 @@
 <table class="w-full bg-white rounded shadow text-sm">
     <thead class="bg-gray-50 text-left">
         <tr>
+            {{-- UBAH 1: tambah kolom Cover --}}
+            <th class="p-3">Cover</th>
             <th class="p-3">Judul</th>
             <th class="p-3">Penulis</th>
             <th class="p-3">Kategori</th>
@@ -35,6 +37,17 @@
     <tbody>
         @forelse ($books as $book)
             <tr class="border-t">
+                {{-- UBAH 2: tambah sel cover --}}
+                <td class="p-3">
+                    @if ($book->cover_url)
+                        <img src="{{ $book->cover_url }}" alt="Cover {{ $book->title }}"
+                             class="w-12 h-16 object-cover rounded border">
+                    @else
+                        <div class="w-12 h-16 bg-gray-100 border rounded flex items-center justify-center text-xs text-gray-400">
+                            No cover
+                        </div>
+                    @endif
+                </td>
                 <td class="p-3">{{ $book->title }}</td>
                 <td class="p-3">{{ $book->author }}</td>
                 <td class="p-3">{{ $book->category->name }}</td>
@@ -50,7 +63,8 @@
                 </td>
             </tr>
         @empty
-            <tr><td colspan="5" class="p-3 text-gray-500">Buku tidak ditemukan.</td></tr>
+            {{-- UBAH 3: colspan 5 -> 6 --}}
+            <tr><td colspan="6" class="p-3 text-gray-500">Buku tidak ditemukan.</td></tr>
         @endforelse
     </tbody>
 </table>
